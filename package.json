@@ -1,0 +1,26 @@
+{
+  "name": "tattler_catalog",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "description": "A repository for storing Challenge-4 from Nao Digital platform",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RazFernandez/Tattler_Catalog.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RazFernandez/Tattler_Catalog/issues"
+  },
+  "homepage": "https://github.com/RazFernandez/Tattler_Catalog#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongodb": "^6.20.0"
+  }
+}
