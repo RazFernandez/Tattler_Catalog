@@ -1,7 +1,7 @@
 {
   "name": "tattler_catalog",
   "version": "1.0.0",
-  "type": "commonjs",
+  "type": "module",
   "description": "A repository for storing Challenge-4 from Nao Digital platform",
   "main": "index.js",
   "scripts": {
