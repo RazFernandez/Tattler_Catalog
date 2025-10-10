@@ -21,6 +21,10 @@ Steps:
 1. Go to **Atlas Cluster → Network Access → Add IP Address**.  
 2. Choose **"Add Current IP Address"** for a quick setup.
 
+</br>
+<img width="1671" height="427" alt="image" src="https://github.com/user-attachments/assets/0eb9c178-af10-412c-9f26-5722a645b4e0" />
+
+
 ---
 
 ## 💡 Understanding the `mongoimport` Command
@@ -87,3 +91,13 @@ With a single command, both your **user** and **restaurant** data will be import
 ---
 
 💡 **Pro Tip:** Always verify imported data using `mongosh` or MongoDB Compass to ensure documents were inserted correctly.
+
+### Example after executing the script
+#### Restaurants collection:
+<img width="1869" height="1095" alt="image" src="https://github.com/user-attachments/assets/59bf1484-6252-4af9-b032-18bedfcc0fc2" />
+
+
+#### Users collection:
+<img width="1869" height="1092" alt="image" src="https://github.com/user-attachments/assets/40e5782f-1e6a-447c-b8e8-fbe9aebe3c02" />
+
+
