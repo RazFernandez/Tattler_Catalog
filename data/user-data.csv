@@ -1,0 +1,4 @@
+email,username,joinDate,preferences.favCuisines,preferences.maxPrice,preferences.locationBias
+elian@example.com,"Elian C.","2024-03-15T12:30:00Z","Mexican|Japanese","$$","Polanco"
+sofia.l@email.com,"Sofia L.","2023-11-20T18:00:00Z","Seafood|Yucatecan|Mediterranean","$$$$","Condesa|Roma Norte"
+ricardo.g@mail.net,"Ricardo G.","2025-02-05T09:15:00Z","Italian|Steakhouse","$$$","Centro|San Angel"
