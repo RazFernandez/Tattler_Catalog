@@ -37,6 +37,10 @@ Creates a new user profile. The `joinDate` is set automatically by the server.
   "insertedId": "68e6ad711bff329a60ce5f49"
 }
 ```
+#### Postman Test
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/e20ce594-672d-410b-9d31-d4e63385a334" />
+
+
 
 ---
 
@@ -60,6 +64,10 @@ Retrieves a list of all user profiles in the database.
 ]
 ```
 
+#### Postman Test
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/c3aa9236-ce32-4bcc-b897-a9a5e4c42c59" />
+
+
 ---
 
 ### 3. Get a Single User
@@ -73,6 +81,10 @@ Returns the single user object.
 
 #### Error Response: `404 Not Found`
 Returned if no user with the specified ID exists.
+
+#### Postman Test
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/2f619d17-9dd7-4da6-b26d-fd9bc24121c5" />
+
 
 ---
 
@@ -92,10 +104,15 @@ Updates one or more fields for a specific user.
     "locationBias": ["Downtown"]
   }
 }
+
 ```
 
 #### Success Response: `200 OK`
 Returns an object confirming that the document was found and modified.
+
+#### Postman Test
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/d78568a5-242c-4e4e-83e3-acb49f7ddefa" />
+
 
 ---
 
@@ -110,6 +127,10 @@ Returns an object confirming the deletion.
 
 #### Error Response: `404 Not Found`
 Returned if the user to be deleted does not exist.
+
+#### Postman Test
+<img width="1915" height="1079" alt="image" src="https://github.com/user-attachments/assets/ec2cb8dc-d0c7-43fd-96e1-7c845b41d810" />
+
 
 ---
 
@@ -126,8 +147,8 @@ Adds a new restaurant to the database. Fields like `lastUpdated`, `averageRating
 #### Request Body (JSON)
 ```json
 {
-  "name": "El Sabor de Oaxaca",
-  "description": "Authentic Oaxacan cuisine with modern flair.",
+  "name": "Loncheria los gatitos",
+  "description": "Tradditional Mexican Cousine for breakfast",
   "cuisineType": "Mexican",
   "location": {
     "type": "Point",
@@ -140,6 +161,10 @@ Adds a new restaurant to the database. Fields like `lastUpdated`, `averageRating
 #### Success Response: `201 Created`
 Returns an object with the `insertedId` of the new restaurant.
 
+#### Postman Test
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/3f54c573-10c3-4047-835d-1900df9f58ce" />
+
+
 ---
 
 ### 2. Get All Restaurants
@@ -150,6 +175,10 @@ Retrieves a list of all restaurants.
 
 #### Success Response: `200 OK`
 Returns an array of restaurant objects.
+
+#### Postman Test
+<img width="1919" height="1077" alt="image" src="https://github.com/user-attachments/assets/ab83b8a7-6bcc-4502-82ec-1407cb92de3c" />
+
 
 ---
 
@@ -164,6 +193,10 @@ Returns the single restaurant object.
 
 #### Error Response: `404 Not Found`
 Returned if no restaurant with the specified ID exists.
+
+#### Postman Test
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/d3bf8d42-762b-4024-8142-69be3c199dd6" />
+
 
 ---
 
@@ -184,6 +217,9 @@ Updates the details for a specific restaurant. The `lastUpdated` field is automa
 #### Success Response: `200 OK`
 Returns an object confirming the update operation.
 
+#### Postman Test
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/01fa596d-e065-4ebd-ba3e-9e7168009a7d" />
+
 ---
 
 ### 5. Delete a Restaurant
@@ -197,3 +233,7 @@ Returns an object confirming `deletedCount` is 1.
 
 #### Error Response: `404 Not Found`
 Returned if the restaurant ID does not exist.
+
+#### Postman Test
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/20c556c6-21da-4eac-a13b-01e919f0dbb0" />
+
