@@ -4,7 +4,6 @@ import { ObjectId } from "mongodb";
 
 const router = express.Router();
 
-// ... (GET routes for /, /cuisine/:type, /rating/:minRating, /query/:searchTerm, and /:id remain the same) ...
 // This section gets a list of all restaurants.
 router.get("/", async (req, res) => {
     try {
@@ -47,6 +46,27 @@ router.get("/rating/:minRating", async (req, res) => {
     }
 });
 
+// **NEW ROUTE: Get restaurants by price level**
+router.get("/price/:level", async (req, res) => {
+    try {
+        const priceLevel = req.params.level;
+
+        // Validate the price level to ensure it's one of the allowed values
+        if (!['$', '$$', '$$$'].includes(priceLevel)) {
+            return res.status(400).send("Invalid price level. Use '$', '$$', or '$$$'.");
+        }
+
+        let collection = await db.collection("restaurants");
+        const query = { price: priceLevel };
+        let results = await collection.find(query).toArray();
+
+        res.status(200).send(results);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error fetching restaurants by price");
+    }
+});
+
 // Search for a restaurant by name
 router.get("/query/:searchTerm", async (req, res) => {
     try {
@@ -78,21 +98,18 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-// ## MODIFIED: This section creates a new restaurant ##
+// This section creates a new restaurant
 router.post("/", async (req, res) => {
     try {
         const price = req.body.price;
-
-        // Simple validation for the new price field
         if (!['$', '$$', '$$$'].includes(price)) {
             return res.status(400).send("Invalid price value. Use '$', '$$' or '$$$'.");
         }
-
         let newRestaurant = {
             name: req.body.name,
             description: req.body.description,
             cuisineType: req.body.cuisineType,
-            price: price, // <-- ADDED
+            price: price,
             location: req.body.location,
             address: req.body.address,
             isUpToDate: true,
@@ -110,7 +127,7 @@ router.post("/", async (req, res) => {
     }
 });
 
-// ## MODIFIED: This section updates a restaurant by id ##
+// This section updates a restaurant by id
 router.patch("/:id", async (req, res) => {
     try {
         const query = { _id: new ObjectId(req.params.id) };
@@ -119,7 +136,7 @@ router.patch("/:id", async (req, res) => {
                 name: req.body.name,
                 description: req.body.description,
                 cuisineType: req.body.cuisineType,
-                price: req.body.price, // <-- ADDED
+                price: req.body.price,
                 location: req.body.location,
                 address: req.body.address,
                 isUpToDate: true,
@@ -128,8 +145,8 @@ router.patch("/:id", async (req, res) => {
         };
 
         // If price is being updated, validate it
-        if (req.body.price && !['$', '$$'].includes(req.body.price)) {
-            return res.status(400).send("Invalid price value. Use '$' or '$$'.");
+        if (req.body.price && !['$', '$$', '$$$'].includes(req.body.price)) {
+            return res.status(400).send("Invalid price value. Use '$', '$$', or '$$$'.");
         }
 
         let collection = await db.collection("restaurants");
@@ -144,7 +161,7 @@ router.patch("/:id", async (req, res) => {
     }
 });
 
-// ... (DELETE route remains the same) ...
+// This section deletes a restaurant by id
 router.delete("/:id", async (req, res) => {
     try {
         const query = { _id: new ObjectId(req.params.id) };
