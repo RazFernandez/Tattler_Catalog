@@ -2,7 +2,6 @@ import express from "express";
 import db from "../db/connection.js";
 import { ObjectId } from "mongodb";
 
-// router is an instance of the express router.
 const router = express.Router();
 
 // This section gets a list of all restaurants.
@@ -17,7 +16,57 @@ router.get("/", async (req, res) => {
     }
 });
 
+// This section gets restaurants by cuisine type.
+router.get("/cuisine/:type", async (req, res) => {
+    try {
+        const cuisineType = req.params.type;
+        let collection = await db.collection("restaurants");
+        let results = await collection.find({ cuisineType: cuisineType }).toArray();
+        res.status(200).send(results);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send(`Error fetching ${req.params.type} restaurants`);
+    }
+});
+
+// Get restaurants by minimum average rating
+router.get("/rating/:minRating", async (req, res) => {
+    try {
+        const minRating = parseFloat(req.params.minRating);
+        if (isNaN(minRating)) {
+            return res.status(400).send("Invalid rating format. Please provide a number.");
+        }
+        let collection = await db.collection("restaurants");
+        const query = { averageRating: { $gte: minRating } };
+        let results = await collection.find(query).toArray();
+        res.status(200).send(results);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error fetching restaurants by rating");
+    }
+});
+
+// ## NEW ROUTE: Search for a restaurant by name ##
+router.get("/query/:searchTerm", async (req, res) => {
+    try {
+        const searchTerm = req.params.searchTerm;
+        let collection = await db.collection("restaurants");
+
+        // Create a case-insensitive regular expression to find names that start with the search term.
+        // ^ anchor: ensures the pattern matches from the beginning of the string.
+        // 'i' option: makes the search case-insensitive.
+        const query = { name: { $regex: `^${searchTerm}`, $options: 'i' } };
+        let results = await collection.find(query).toArray();
+
+        res.status(200).send(results);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send("Error searching for restaurants");
+    }
+});
+
 // This section gets a single restaurant by id.
+// Note: This must come AFTER all other specific GET routes.
 router.get("/:id", async (req, res) => {
     try {
         let collection = await db.collection("restaurants");
@@ -35,23 +84,22 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-// This section creates a new restaurant.
+
+// ... (POST, PATCH, and DELETE routes remain the same) ...
 router.post("/", async (req, res) => {
     try {
-        // Construct the new restaurant object from the request body
         let newRestaurant = {
             name: req.body.name,
             description: req.body.description,
             cuisineType: req.body.cuisineType,
-            location: req.body.location, // Expecting an object like { type: "Point", coordinates: [...] }
+            location: req.body.location,
             address: req.body.address,
             isUpToDate: true,
             lastUpdated: new Date(),
-            averageRating: 0, // Initialize with default values
+            averageRating: 0,
             ratingsCount: 0,
             comments: [],
         };
-
         let collection = await db.collection("restaurants");
         let result = await collection.insertOne(newRestaurant);
         res.status(201).send(result);
@@ -61,12 +109,9 @@ router.post("/", async (req, res) => {
     }
 });
 
-// This section updates a restaurant by id.
 router.patch("/:id", async (req, res) => {
     try {
         const query = { _id: new ObjectId(req.params.id) };
-
-        // Define the fields to update
         const updates = {
             $set: {
                 name: req.body.name,
@@ -74,18 +119,15 @@ router.patch("/:id", async (req, res) => {
                 cuisineType: req.body.cuisineType,
                 location: req.body.location,
                 address: req.body.address,
-                isUpToDate: true, // Mark as updated
+                isUpToDate: true,
                 lastUpdated: new Date(),
             },
         };
-
         let collection = await db.collection("restaurants");
         let result = await collection.updateOne(query, updates);
-
         if (result.matchedCount === 0) {
             return res.status(404).send("Restaurant not found");
         }
-
         res.status(200).send(result);
     } catch (err) {
         console.error(err);
@@ -93,20 +135,17 @@ router.patch("/:id", async (req, res) => {
     }
 });
 
-// This section deletes a restaurant by id.
 router.delete("/:id", async (req, res) => {
     try {
         const query = { _id: new ObjectId(req.params.id) };
         const collection = db.collection("restaurants");
         let result = await collection.deleteOne(query);
-
         if (result.deletedCount === 0) {
             return res.status(404).send("Restaurant not found");
         }
-
         res.status(200).send(result);
     } catch (err) {
-        console.error(err);
+        console.error(err)
         res.status(500).send("Error deleting restaurant");
     }
 });
