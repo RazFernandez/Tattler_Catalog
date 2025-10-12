@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
-import users from "../routes/users.js"
-import restaurants from "../routes/restaurants.js"
+import users from "./routes/users.js"
+import restaurants from "./routes/restaurants.js"
 
 const PORT = process.env.PORT || 5050;
 const app = express();
