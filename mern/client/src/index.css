@@ -26,9 +26,14 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
+  min-height: 100vh;
+  /* Removed flex and place-items which were causing centering issues */
+}
+
+/* Ensure the root div takes full width */
+#root {
+  width: 100%;
   min-height: 100vh;
 }
 
