@@ -15,6 +15,7 @@ This collection stores all information related to individual restaurant listings
 | **description** | String | **Important.** A brief summary of the restaurant's offerings and atmosphere. Used in search results and on the restaurant's profile page. |
 | **cuisineType** | String | **Essential.** The category of food served (e.g., "Mexican", "Italian"). Critical for filtering and categorization. |
 | **location** | Object (GeoJSON) | **Essential for Mapping.** Contains geospatial data to plot the restaurant on a map and perform location-based queries. |
+| **price** | Number | **Key Metric** Contains the average price for consuming at the restaurant ($, $$, $$$). |
 | &nbsp;&nbsp;&nbsp;&nbsp;type | String | The GeoJSON object type, which should always be "Point". |
 | &nbsp;&nbsp;&nbsp;&nbsp;coordinates | Array of Numbers | An array containing [longitude, latitude]. Crucial for geospatial indexing. |
 | **address** | String | **Important.** The full, human-readable street address for display and directions. |
