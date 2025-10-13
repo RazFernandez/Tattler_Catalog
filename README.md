@@ -8,8 +8,7 @@
 - [🗓️ Project Timeline](#-project-timeline)
 - [🎯 Expected Outcome](#-expected-outcome)
 - [🏗️ Project Structure](#-project-structure)
-- [🧩 Step-by-Step Guide to Connecting to MongoDB Atlas via CLI](#-step-by-step-guide-to-connecting-to-mongodb-atlas-via-cli)
-- [💬 Why This Method Was Chosen](#-why-this-method-was-chosen)
+- [📚 Documentation Links](#-documentation-links)
 
 ---
 
@@ -34,7 +33,7 @@ The solution involves a three-phase development process.
 **Software Developer:** Elian  
 **Project Manager:** Alejandra  
 
-**Technology Stack:** Express.js (API Framework), MongoDB (Database)
+**Technology Stack:** React.js (Frontend), Express.js (API Framework), MongoDB (Database)
 
 ---
 
@@ -63,12 +62,65 @@ This transformation will ensure the directory remains current, allows for the pl
 
 The following structure organizes the key components of the Tattler transformation project, ensuring modularity, scalability, and clarity throughout the development process:
 
+```
+Tattler_Catalog/
+├── mern/                    # Monolithic MERN application
+│   ├── client/             # React frontend application
+│   │   ├── public/         # Static files and assets
+│   │   ├── src/            # React source code (components, pages, styles)
+│   │   ├── package.json    # Frontend dependencies
+│   │   └── ...             # Standard React project structure
+│   │
+│   └── server/             # Express.js backend
+│       ├── controllers/    # Business logic and request handlers
+│       ├── models/         # MongoDB data models and schemas
+│       ├── routes/         # API endpoint definitions
+│       ├── db/             # MongoDB connection configuration
+│       ├── package.json    # Backend dependencies
+│       └── server.js       # Main server entry point
+│
+├── data/                   # CSV files for initial data import
+├── database/               # Local MongoDB backups for versioning
+├── docs/                   # Project documentation and guides
+└── scripts/                # Automation scripts for database operations
+```
+
+### Folder Descriptions
+
 | Folder | Description |
 |--------|--------------|
-| **data/** | Contains the CSV files used for initial data import into the MongoDB database. These files represent the raw source data for restaurants, users, and other directory information. |
-| **database/** | Stores local backups of the MongoDB database for versioning and recovery purposes. Useful for testing and maintaining data consistency across environments. |
-| **docs/** | Includes project documentation, such as database schemas, API endpoints, setup guides, and process overviews. Serves as a reference for developers and stakeholders. |
-| **scripts/** | Contains automation scripts—such as shell scripts for importing CSV files or restoring backups—to streamline repetitive database operations and deployment tasks. |
-| **server/** | Houses the Express.js backend, including controllers, models, and routes that manage API logic and database interactions. This is the core component of the Tattler RESTful API. |
+| **mern/** | Root folder containing the complete MERN stack application (MongoDB, Express.js, React, Node.js) |
+| **mern/client/** | Contains the React frontend project with typical React structure including components, pages, and styling |
+| **mern/client/src/** | Core React application code - the user-facing webpage and interface |
+| **mern/server/** | Houses the Express.js backend with controllers, models, and routes that manage API logic and database interactions |
+| **mern/server/db/** | MongoDB connection configuration and database initialization scripts |
+| **mern/server/routes/** | API endpoint definitions and routing logic for the Express.js framework |
+| **data/** | Contains CSV files used for initial data import into MongoDB (raw source data for restaurants and directory information) |
+| **database/** | Stores local backups of the MongoDB database for versioning and recovery purposes |
+| **docs/** | Comprehensive project documentation including schemas, API endpoints, setup guides, and process overviews |
+| **scripts/** | Automation scripts for importing CSV files, restoring backups, and streamlining database operations |
 
 ---
+
+## 📚 Documentation Links
+
+Quick access to all project documentation and resources:
+
+- 📡 **[Guide to Connecting to MongoDB Atlas via CLI](https://github.com/RazFernandez/Tattler_Catalog/blob/main/docs/Guide%20to%20Connecting%20to%20MongoDB%20Atlas%20via%20CLI.md)** - Step-by-step instructions for CLI database connection
+- 🧾 **[Invoice](https://github.com/RazFernandez/Tattler_Catalog/blob/main/docs/Invoice.md)** - Project billing and cost documentation
+- 📊 **[User Case Diagram](https://github.com/RazFernandez/Tattler_Catalog/blob/main/docs/Tattler_User_Case.png)** - Visual representation of system interactions and user flows
+- 📖 **[User Manual](https://github.com/RazFernandez/Tattler_Catalog/blob/main/docs/User_Manual.md)** - Complete guide for end users on how to use the platform
+- 🔌 **[API Documentation](https://github.com/RazFernandez/Tattler_Catalog/blob/main/docs/api_documentation.md)** - Detailed API endpoints, request/response formats, and examples
+- 💾 **[Database Backup Guide](https://github.com/RazFernandez/Tattler_Catalog/blob/main/docs/database_backup.md)** - Instructions for backing up and restoring the MongoDB database
+- 🗂️ **[Database Schema](https://github.com/RazFernandez/Tattler_Catalog/blob/main/docs/database_model.md)** - MongoDB collections structure and data models
+- 📥 **[Import CSV Data into MongoDB](https://github.com/RazFernandez/Tattler_Catalog/blob/main/docs/import_data_database.md)** - Guide for importing initial data from CSV files
+
+---
+
+## 🚀 Getting Started
+
+To get started with the Tattler project, please refer to the documentation links above. The User Manual provides step-by-step instructions for using the platform, while the API Documentation is essential for developers working with the backend services.
+
+---
+
+**Made with ❤️ by the Tattler Team**
