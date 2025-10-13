@@ -1,0 +1,11 @@
+name,description,cuisineType,price,address,location.type,location.coordinates
+Taquería Orinoco,"Famous tacos al pastor and trompo in a lively, modern setting.",Mexican,$,"Av. del Roble 660, Valle del Campestre, 66265 San Pedro Garza García, N.L.",Point,"[-100.3592,25.6598]"
+Il Forno di Luigi,"Classic wood-fired pizzas and homemade pasta in a cozy, rustic atmosphere.",Italian,$$,"Morelos 874 Ote., Barrio Antiguo, 64000 Monterrey, N.L.",Point,"[-100.3099,25.6685]"
+Mirai,"Upscale Japanese dining featuring fresh sushi, sashimi, and innovative rolls.",Japanese,$$,"Calz. del Valle 400, Del Valle, 66220 San Pedro Garza García, N.L.",Point,"[-100.3681,25.6601]"
+Café de la Mañana,"A charming spot for specialty coffee, fresh pastries, and light breakfast.",Café,$,"Padre Mier 1050, Centro, 64000 Monterrey, N.L.",Point,"[-100.3205,25.6791]"
+Mariscos El Muelle,"Fresh coastal seafood, including ceviches, aguachiles, and grilled fish tacos.",Seafood,$$,"Av. Eugenio Garza Sada 3755, Contry, 64860 Monterrey, N.L.",Point,"[-100.2754,25.6413]"
+Gran Muralla,Traditional Cantonese and Szechuan dishes served family-style.,Chinese,$$,"Anillo Perif. 1602, San Jerónimo, 64640 Monterrey, N.L.",Point,"[-100.364,25.6852]"
+El Rey del Cabrito,A Monterrey institution famous for its traditional roasted goat kid (cabrito).,Mexican,$$,"Constitución 817 Ote., Centro, 64000 Monterrey, N.L.",Point,"[-100.3031,25.6715]"
+La Trattoria,"Simple, authentic Italian comfort food with a focus on fresh ingredients.",Italian,$,"Av. Paseo de los Leones 2110, Cumbres 2o. Sector, 64610 Monterrey, N.L.",Point,"[-100.3921,25.7208]"
+Taller Vegánico,"Modern all-day café serving vegan coffee drinks, brunch, and baked goods.",Café,$$,"Diego de Montemayor 555 Sur, Barrio Antiguo, 64000 Monterrey, N.L.",Point,"[-100.3087,25.6669]"
+Ramen-Ya,"Casual eatery specializing in rich, flavorful bowls of authentic Japanese ramen.",Japanese,$,"Río Grijalva 205, Del Valle, 66220 San Pedro Garza García, N.L.",Point,"[-100.355,25.6582]"
